@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plans and Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0a0a0f;--card-bg:#111115;--card-border:#1d1d25;--text-primary:#f0f0f5;--text-secondary:#8888a0;--text-muted:#4e4e68;
+      --blue:#3B82F6;--blue-glow:rgba(59,130,246,0.35);--blue-soft:rgba(59,130,246,0.12);
+      --green:#22C55E;--green-glow:rgba(34,197,94,0.35);--green-soft:rgba(34,197,94,0.12);
+      --emerald:#10B981;--emerald-glow:rgba(16,185,129,0.35);--emerald-soft:rgba(16,185,129,0.12);
+      --radius:16px;--font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font);background-color:var(--bg);background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(59,130,246,0.05) 0%,transparent 70%),radial-gradient(ellipse 50% 30% at 80% 60%,rgba(34,197,94,0.03) 0%,transparent 60%);color:var(--text-primary);min-height:100vh;padding:88px 24px 100px}
+    .header{text-align:center;max-width:620px;margin:0 auto 72px;animation:fadeUp 0.55s ease both}
+    .badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:100px;padding:5px 15px;font-size:10.5px;font-weight:600;letter-spacing:0.14em;color:var(--text-secondary);text-transform:uppercase;margin-bottom:28px}
+    .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+    h1{font-size:clamp(36px,6vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.07;margin-bottom:18px;color:var(--text-primary)}
+    .subtitle{font-size:15.5px;color:var(--text-secondary);line-height:1.75;font-weight:400}
+    .toggle-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:38px;flex-wrap:wrap}
+    .toggle-label{font-size:13px;font-weight:500;color:var(--text-muted);transition:color 0.2s;user-select:none}
+    .toggle-label.active{color:var(--text-primary)}
+    .toggle-pill{position:relative;width:48px;height:26px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:100px;cursor:pointer;transition:background 0.25s,border-color 0.25s;flex-shrink:0}
+    .toggle-pill.annual{background:rgba(34,197,94,0.22);border-color:rgba(34,197,94,0.38)}
+    .toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 1px 4px rgba(0,0,0,0.5)}
+    .toggle-pill.annual .toggle-thumb{transform:translateX(22px)}
+    .save-badge{font-size:11px;font-weight:600;background:rgba(34,197,94,0.13);color:var(--green);border:1px solid rgba(34,197,94,0.25);border-radius:100px;padding:3px 11px;letter-spacing:0.04em}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1080px;margin:0 auto;align-items:start}
+    .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:28px 26px 32px;position:relative;overflow:hidden;transition:transform 0.32s cubic-bezier(0.34,1.3,0.64,1),box-shadow 0.32s ease;animation:fadeUp 0.55s ease both}
+    .card:nth-child(1){animation-delay:0.08s}.card:nth-child(2){animation-delay:0.17s}.card:nth-child(3){animation-delay:0.26s}
+    .card::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;border-radius:var(--radius) var(--radius) 0 0;background:var(--accent-color);opacity:0.65;transition:opacity 0.3s ease}
+    .card:hover{transform:translateY(-7px)}.card:hover::before{opacity:1}
+    .card-free{--accent-color:var(--blue);--soft:var(--blue-soft);--check:#3B82F6}
+    .card-free:hover{box-shadow:0 0 0 1px rgba(59,130,246,0.3),0 24px 64px rgba(59,130,246,0.11)}
+    .card-pro{--accent-color:var(--green);--soft:var(--green-soft);--check:#22C55E;border-color:rgba(34,197,94,0.18);box-shadow:0 0 0 1px rgba(34,197,94,0.12),0 20px 60px rgba(34,197,94,0.07)}
+    .card-pro::before{opacity:1}.card-pro:hover{box-shadow:0 0 0 1px rgba(34,197,94,0.38),0 28px 80px rgba(34,197,94,0.18)}
+    .card-advance{--accent-color:var(--emerald);--soft:var(--emerald-soft);--check:#10B981}
+    .card-advance:hover{box-shadow:0 0 0 1px rgba(16,185,129,0.3),0 24px 64px rgba(16,185,129,0.11)}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+    .tier-icon{width:36px;height:36px;border-radius:8px;background:var(--soft);border:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .tier-icon svg{width:18px;height:18px}
+    .popular-badge{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;background:rgba(34,197,94,0.13);color:var(--green);border:1px solid rgba(34,197,94,0.28);border-radius:100px;padding:4px 11px;white-space:nowrap}
+    .plan-name{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+    .price-row{display:flex;align-items:flex-end;gap:5px;margin-bottom:14px}
+    .price-amount{font-family:var(--mono);font-size:46px;font-weight:500;line-height:1;letter-spacing:-0.035em;color:var(--text-primary);transition:opacity 0.15s ease,transform 0.15s ease}
+    .price-suffix{font-size:13px;color:var(--text-muted);font-weight:400;padding-bottom:7px}
+    .price-custom{font-family:var(--mono);font-size:32px;font-weight:500;color:var(--text-primary);letter-spacing:-0.02em;line-height:1;padding-bottom:2px}
+    .price-animate{opacity:0;transform:translateY(5px)}
+    .plan-desc{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:22px;min-height:44px}
+    .btn{display:block;width:100%;padding:13px 20px;border-radius:10px;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:0.01em;cursor:pointer;border:none;text-align:center;text-decoration:none;transition:background 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease;margin-bottom:28px}
+    .btn-free{background:rgba(59,130,246,0.1);color:#93C5FD;border:1px solid rgba(59,130,246,0.22)}
+    .btn-free:hover{background:rgba(59,130,246,0.18);border-color:rgba(59,130,246,0.42)}
+    .btn-pro{background:#ffffff;color:#0a0a0f;border:1px solid transparent}
+    .btn-pro:hover{background:#f0f0f5;box-shadow:0 4px 22px rgba(34,197,94,0.22)}
+    .btn-advance{background:rgba(16,185,129,0.1);color:#6EE7B7;border:1px solid rgba(16,185,129,0.22)}
+    .btn-advance:hover{background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.42)}
+    .features-divider{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+    .divider-line{flex:1;height:1px;background:rgba(255,255,255,0.055)}
+    .divider-label{font-size:9px;font-weight:700;letter-spacing:0.16em;color:var(--text-muted);text-transform:uppercase;white-space:nowrap}
+    .features-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .feature-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);line-height:1.4}
+    .feature-icon{width:18px;height:18px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .feature-icon svg{width:10px;height:10px}
+    .footer-text{text-align:center;margin-top:60px;display:flex;align-items:center;justify-content:center;gap:9px;animation:fadeUp 0.55s ease 0.36s both}
+    .footer-text span{font-size:13.5px;color:var(--text-muted);letter-spacing:0.01em}
+    .lock-icon{opacity:0.45;flex-shrink:0}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:860px){.cards{grid-template-columns:1fr;max-width:420px}.plan-desc{min-height:unset}}
+    @media(max-width:480px){body{padding:60px 16px 80px}h1{font-size:30px}.price-amount{font-size:38px}}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge">Pricing</div>
+    <h1>Plans and Pricing</h1>
+    <p class="subtitle">Choose the plan that fits your workflow.<br>Upgrade or downgrade anytime â no questions asked.</p>
+    <div class="toggle-wrap">
+      <span class="toggle-label active" id="label-monthly">Bill Monthly</span>
+      <div class="toggle-pill" id="toggle" onclick="toggleBilling()"><div class="toggle-thumb"></div></div>
+      <span class="toggle-label" id="label-annually">Bill Annually</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card card-free">
+      <div class="card-top">
+        <div class="tier-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M10 2L4 10h5l-1 6 6-9H9l1-5z" fill="#3B82F6"/></svg></div>
+      </div>
+      <div class="plan-name">Free Plan</div>
+      <div class="price-row"><span class="price-amount" data-monthly="$0" data-annual="$0">$0</span><span class="price-suffix">/month</span></div>
+      <p class="plan-desc">Get started instantly. Perfect for individuals exploring the platform and small side projects.</p>
+      <a href="#" class="btn btn-free">Start for Free</a>
+      <div class="features-divider"><div class="divider-line"></div><span class="divider-label">Stand Out Features</span><div class="divider-line"></div></div>
+      <ul class="features-list">
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Up to 3 active projects</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>5 GB cloud storage</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Basic usage analytics</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Community email support</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Limited API access (1k req/mo)</li>
+      </ul>
+    </div>
+    <div class="card card-pro">
+      <div class="card-top">
+        <div class="tier-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M9 2L16 6.5L9 11L2 6.5L9 2Z" fill="#22C55E" opacity="0.75"/><path d="M2 9.5L9 14L16 9.5" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="popular-badge">Popular</span>
+      </div>
+      <div class="plan-name">Pro Plan</div>
+      <div class="price-row"><span class="price-amount" data-monthly="$80" data-annual="$64">$80</span><span class="price-suffix">/month</span></div>
+      <p class="plan-desc">The full toolkit for growing teams. Unlock advanced features and priority access as you scale.</p>
+      <a href="#" class="btn btn-pro">Start Free 7 Days Trial</a>
+      <div class="features-divider"><div class="divider-line"></div><span class="divider-label">Stand Out Features</span><div class="divider-line"></div></div>
+      <ul class="features-list">
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited projects</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>50 GB cloud storage</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Advanced analytics &amp; insights</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Priority support (24h response)</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Full API access (100k req/mo)</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Custom integrations &amp; webhooks</li>
+      </ul>
+    </div>
+    <div class="card card-advance">
+      <div class="card-top">
+        <div class="tier-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M9 2L16 7L9 16L2 7L9 2Z" fill="#10B981" opacity="0.2"/><path d="M9 2L16 7L9 16L2 7L9 2Z" stroke="#10B981" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 7H16" stroke="#10B981" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="plan-name">Advance Plan</div>
+      <div class="price-row"><span class="price-custom">Custom</span></div>
+      <p class="plan-desc">Tailored for enterprises that need dedicated infrastructure, compliance, and white-glove onboarding.</p>
+      <a href="#" class="btn btn-advance">Contact Us</a>
+      <div class="features-divider"><div class="divider-line"></div><span class="divider-label">Stand Out Features</span><div class="divider-line"></div></div>
+      <ul class="features-list">
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Everything in Pro, plus more</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited storage &amp; bandwidth</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Enterprise-grade analytics</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dedicated CSM &amp; Slack channel</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>99.99% uptime SLA guarantee</li>
+        <li class="feature-item"><span class="feature-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Custom contracts &amp; invoicing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-text">
+    <svg class="lock-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="7.5" width="10" height="7.5" rx="1.5" stroke="#8888a0" stroke-width="1.2"/><path d="M5.5 7.5V5.25a2.5 2.5 0 015 0V7.5" stroke="#8888a0" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="11" r="1" fill="#8888a0"/></svg>
+    <span>Start your journey risk free â No credit card needed</span>
+  </div>
+  <script>
+    let isAnnual=false;
+    function toggleBilling(){
+      isAnnual=!isAnnual;
+      const toggle=document.getElementById('toggle');
+      const labelMonthly=document.getElementById('label-monthly');
+      const labelAnnually=document.getElementById('label-annually');
+      toggle.classList.toggle('annual',isAnnual);
+      labelMonthly.classList.toggle('active',!isAnnual);
+      labelAnnually.classList.toggle('active',isAnnual);
+      document.querySelectorAll('.price-amount[data-monthly]').forEach(el=>{
+        el.classList.add('price-animate');
+        setTimeout(()=>{el.textContent=isAnnual?el.dataset.annual:el.dataset.monthly;el.classList.remove('price-animate');},150);
+      });
+    }
+  </script>
+</body>
+</html>
